@@ -120,7 +120,7 @@ Marketing **SMS** is the highest-risk channel. It runs into the federal TCPA (st
 - A deal sent because a user is "near the mall" is marketing. Geofence-triggered pushes also need the location permissions in Q6.
 
 ### Gaps
-- I did not verify FTSA quiet hours (8 a.m. to 9 p.m.) or the "3 calls per 24 hours on the same subject" limit. These are reported to be in Fla. Stat. 501.616(6) since the 2021 amendment; check the statute text.
+- Florida calling limits are in the Florida Telemarketing Act, not the FTSA. **Fla. Stat. 501.616(6)(a)** (2025 text) bars a commercial telephone seller or salesperson from calling, including by automated or recorded message, "before 8 a.m. or after **8 p.m.** local time in the called person's time zone." Note that this is 8 p.m., not 9 p.m.; some secondary sources say 9 p.m. **501.616(6)(b)** bars "more than three commercial telephone solicitation phone calls from any number to a person over a 24-hour period" on the same subject. — [Fla. Stat. 501.616](https://www.flsenate.gov/Laws/Statutes/2025/501.616). The page does not say whether these limits apply to texts. Whether a startup sending deal texts is a "commercial telephone seller" (defined in 501.603, which has many exemptions) needs counsel. The safe practice is to send marketing texts only between 8 a.m. and 8 p.m. recipient-local time and at most once a day. The federal TCPA quiet hours are 8 a.m. to 9 p.m. (47 C.F.R. 64.1200(c)(1); general knowledge).
 - CAN-SPAM specifics were not fetched in this pass: no consent required; accurate header and subject; identification as an ad; physical postal address; working opt-out honored within 10 business days; penalties per FTC (inflation-adjusted, 2025 figure about $53,088 per email). This is from general knowledge; check the current FTC figure.
 - I could not confirm the reported late-2026 FCC order on revoke-all.
 
@@ -181,3 +181,102 @@ Both app stores require location to be tied to core functionality, with clear pu
 ### Gaps
 - I did not fetch Apple's iOS "Always" authorization human-interface rules or Info.plist key requirements (NSLocationWhenInUseUsageDescription / NSLocationAlwaysAndWhenInUseUsageDescription) from primary docs. These are standard, but verify current wording.
 - I did not read the Google Play full "Location Permissions" and notification policies verbatim in this pass.
+
+## Q7. General consumer privacy laws that could apply to a small, pre-revenue startup (FL first, then other states)
+
+### Takeaway
+Florida's comprehensive privacy law (the Florida Digital Bill of Rights, FDBR) mostly binds only companies with **$1B+ revenue**. One section (Fla. Stat. 501.715) applies to **all** for-profit businesses: prior consent before **selling sensitive data** (precise geolocation is sensitive data under the FDBR's definition), plus a mandated website notice if it sells. Most other states' laws start at 100,000 (some 35,000) consumers, so a pre-revenue startup is mostly outside them at first. The exceptions are **Texas**, which has no volume threshold and whose sensitive-data sale-consent rule binds even SBA small businesses; **Connecticut**, which since July 1, 2026 applies to anyone processing sensitive data; and **California**, which applies if 50%+ of revenue comes from selling or sharing personal information. Separately, **Maryland (Oct 2025), Oregon (Jan 1 2026), Virginia (July 1 2026) and, per EFF, Connecticut and New Jersey ban the sale of precise geolocation data outright.** The FTC's 2024-2026 data-broker orders show the FTC treats selling location data near sensitive places as unfair.
+
+### Cited Findings
+- **Florida Digital Bill of Rights (SB 262, 2023; Fla. Stat. 501.701 et seq.; eff. July 1, 2024):** "controllers" are for-profit entities doing business in Florida with **over $1 billion in global gross annual revenue** that also meet one further prong (e.g., 50%+ of revenue from online ad sales, a smart speaker/voice assistant service, or an app store with 250,000+ apps). — [Greenberg Traurig](https://www.gtlaw.com/en/insights/2023/6/detailed-overview-florida-sb-262-new-data-privacy-protections-for-florida-residents); [Carlton Fields](https://www.carltonfields.com/insights/publications/florida-passes-privacy-law-senate-bill-262); [DWT tracker](https://www.dwt.com/gcp/state-privacy-laws-tracker/broad-state-privacy-law-tracker/florida)
+- **Fla. Stat. 501.715 applies to all for-profit businesses doing business in Florida, with no revenue threshold.** Such a business must get **prior consent before selling a consumer's sensitive data**. If it sells sensitive data it must post: "NOTICE: This website may sell your sensitive personal data." For biometric data: "NOTICE: This website may sell your biometric personal data." "Sale" means disclosure for monetary **or other valuable consideration**. — [National Law Review](https://natlawreview.com/article/florida-joins-privacy-pack-opt-to-sale-sensitive-data); [TrueVault](https://www.truevault.com/resources/florida/the-digital-bill-of-rights-floridas-unusual-privacy-law); [McDermott](https://www.mwe.com/?p=236393)
+- **Texas TDPSA (eff. July 1, 2024):** there is no revenue or consumer-count threshold, but businesses meeting the SBA "small business" definition are exempt, **except that a small business must obtain consumer consent before selling sensitive data**. Covered businesses need consent before processing sensitive data. — [Texas AG](https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-privacy-rights/texas-data-privacy-and-security-act); [DWT](https://dwt.com/blogs/privacy--security-law-blog/2023/07/texas-data-privacy-and-security-act-overview); [FPF](https://fpf.org/blog/the-right-to-be-let-a-lone-star-state-texas-passes-comprehensive-privacy-bill/)
+- **Connecticut SB 1295 (signed June 24, 2025; eff. July 1, 2026)** removes the processing-volume thresholds for controllers that process **sensitive data** or sell personal data. CBIA reports a 35,000-consumer floor otherwise, and sources conflict, so verify Public Act 25-113. Connecticut's 2026 SB 4 (Public Act 26-64) adds a ban on selling precise geolocation and an opt-in consent requirement, per EFF. — [Covington Inside Privacy](https://www.insideprivacy.com/state-privacy/connecticut-legislature-amends-its-privacy-statute/); [FPF](https://fpf.org/blog/the-connecticut-data-privacy-act-gets-an-overhaul-again/); [WilmerHale, Jul 31 2026](https://www.wilmerhale.com/en/insights/blogs/wilmerhale-privacy-and-cybersecurity-law/20260731-connecticut-amends-its-data-privacy-act-to-increase-data-protections); [CBIA](https://www.cbia.com/?p=172326); [EFF, Aug 2026](https://www.eff.org/deeplinks/2026/08/privacy-map-part-2-progress-pitfalls-and-fight-enforceable-location-data)
+- **Precise-geolocation sale bans:**
+  - **Maryland MODPA** (in effect Oct 2025) was the first to ban the sale of precise geolocation. It forbids collecting, using, storing or disclosing sensitive data unless "strictly necessary" for the requested service. AG enforcement only.
+  - **Oregon HB 2008** bans selling precise location within **1,750 ft** (and data of under-16s), eff. **Jan 1, 2026**, with no other processing limits.
+  - **Virginia SB 338** (signed Apr 13, 2026; eff. **July 1, 2026**) bans selling precise geolocation (1,750 ft), replacing the old opt-in-consent regime. Virginia's "sale" is monetary consideration only.
+  - EFF also lists **New Jersey (A5328/A5500)** and **Connecticut** as enacting sale bans with consent requirements.
+  - None of the five laws has an express private right of action.
+  — [Proskauer (Oregon)](https://www.proskauer.com/blog/oregon-strengthens-geolocation-data-privacy-and-childrens-personal-data-protections-adding-to-compliance-for-data-brokers-and-others); [DWT (Oregon)](https://www.dwt.com/blogs/privacy--security-law-blog/2025/06/oregon-teen-and-geolocation-privacy-law-2026); [Proskauer (Virginia), Apr 15 2026](https://newmedialaw.proskauer.com/2026/04/15/virginia-expands-vcdpa-with-ban-on-sale-of-precise-consumer-geolocation-data/); [Sheppard Mullin](https://www.sheppard.com/insights/blogs/from-opt-in-to-ban-virginia-tightens-rules-on-monetizing-precise-geolocation-data); [EFF, Aug 2026](https://www.eff.org/deeplinks/2026/08/privacy-map-part-2-progress-pitfalls-and-fight-enforceable-location-data)
+- In 2026, California, Connecticut, Massachusetts and Vermont considered similar sale bans; Connecticut's passed per EFF. California AB 45 (2025) restricts location tracking within 1,850 ft of family-planning centers, and AB 1355 had not passed as of Aug 2026. — [Proskauer](https://newmedialaw.proskauer.com/2026/04/15/virginia-expands-vcdpa-with-ban-on-sale-of-precise-consumer-geolocation-data/); [EFF](https://www.eff.org/deeplinks/2026/08/privacy-map-part-2-progress-pitfalls-and-fight-enforceable-location-data)
+- **FTC location-data actions:**
+  - **X-Mode/Outlogic (Jan 2024):** the first FTC order banning the sale of sensitive location data.
+  - **InMarket (Jan 2024):** banned from selling or licensing precise location data.
+  - **Gravy Analytics/Venntel and Mobilewalla:** final orders announced **Jan 14, 2025**, prohibiting sale or disclosure of sensitive location data (including data that could identify a private residence) and requiring deletion of historic data and derived products.
+  - **Kochava:** the FTC survived a motion to dismiss, then settled in **2026** on terms commentators call narrower (narrower sensitive-location definition, no use ban). Commentators disagree on how much narrower.
+  - **General Motors/OnStar:** proposed settlement in Jan 2025 bars selling geolocation and driving data to consumer reporting agencies for 5 years.
+  — [FTC Mobilewalla press release, Dec 2024](https://ftc.gov/news-events/news/press-releases/2024/12/ftc-takes-action-against-mobilewalla-collecting-selling-sensitive-location-data); [Hunton, Jan 2025](https://www.hunton.com/privacy-and-cybersecurity-law-blog/ftc-finalizes-orders-against-data-brokers-over-sensitive-location-data); [The Record](https://therecord.media/ftc-location-data-brokers-gravy-venntel-mobilewalla); [Yale JREG (Kochava)](https://www.yalejreg.com/nc/ftcs-kochava-settlement-advances-data-privacy-enforcement-but-leaves-critical-gaps-in-protecting-consumers/); [IAPP](https://www.iapp.org/news/a/a-view-from-dc-kochava-is-not-enough); [EFF](https://www.eff.org/deeplinks/2026/08/privacy-map-part-2-progress-pitfalls-and-fight-enforceable-location-data)
+
+### Inferences
+- **Practical Florida baseline:**
+  1. Do not sell sensitive data. Then 501.715 is satisfied and no "may sell" notice is needed.
+  2. Treat in-app precise location as opt-in.
+  3. Publish a privacy policy anyway; Apple 5.1.1(i) and Google Play require one.
+  4. Do not sell personal information obtained from parkers, which 715.075 bars for lot owners and operators (Q5).
+- **Multistate:**
+  - A **"no sale/no sharing of location or plate data, ever"** policy removes the main triggers: Texas small-business sale consent, CT/MD/OR/VA/NJ sale bans, and California's 50%-revenue-from-selling-or-sharing prong.
+  - Revenue should come from SaaS fees paid by property owners and from merchant-funded promotions. Merchants should get aggregated, de-identified analytics, not user-level data.
+  - As users grow past roughly 35,000 to 100,000 per state, full comprehensive-law obligations kick in: opt-in for sensitive data (CT, VA, CO, TX), data protection assessments, and consumer-rights requests.
+- **Data-broker risk:** a company that sells plate-derived or location-derived data about people it has **no direct relationship with** (drivers in the lot) may be a "data broker" under California's Delete Act and the Texas, Oregon and Vermont broker-registration laws. That is a reason not to monetize plate data externally. _Not sourced in this pass; verify._
+- **CCPA:** applies to for-profits doing business in California that meet one of three thresholds: annual gross revenue over $25M (CPI-adjusted; the current figure was not confirmed); buying, selling or sharing PI of 100,000+ consumers or households; or 50%+ of revenue from selling or sharing PI. Under CPRA, precise geolocation within 1,850 ft is "sensitive personal information" with a right to limit. _Thresholds from general knowledge; the 2026 adjusted revenue figure was not found. Verify with CPPA._
+
+### Gaps
+- I did not verify the exact FDBR statutory definition of "sensitive data" (precise geolocation within 1,750 ft) against the statute text. Secondary sources suggest it is included; confirm in Fla. Stat. 501.702.
+- I did not confirm effective dates for the New Jersey and Connecticut geolocation-sale bans, or the current CCPA inflation-adjusted revenue threshold.
+- I did not check whether any federal privacy bill (e.g., the "SECURE Data Act," reported in 2026 as preempting state laws) advanced. As of mid-2026 it was a proposal only — [MLex](https://www.mlex.com/mlex/articles/2491539).
+
+## Q8. FTC Section 5 risk for privacy marketing claims (e.g., "privacy guaranteed")
+
+### Takeaway
+Privacy statements in marketing, the app, the privacy policy and B2B pitch decks are "representations" under FTC Act Section 5. If the system ever stores, shares or can re-identify what it says it doesn't, the claim is deceptive. Absolute claims like "privacy guaranteed," "anonymous," "no data stored" or "can't be tracked" are the highest risk. The Ferguson-era FTC predicted a jump in privacy cases in late 2026 and prioritizes children's privacy, COPPA and "AI-washing" (overstated AI capability claims).
+
+### Cited Findings
+- **Avast (announced Feb 22, 2024; finalized June 26, 2024):** $16.5M. The FTC alleged that Avast marketed products as privacy protection (browser extensions that would "shield your privacy") while selling browsing data through its Jumpshot subsidiary, and that its policy falsely said shared data was anonymized and aggregated. The order bans selling or licensing browsing data for advertising and requires deletion of the data and derived algorithms. — [FTC press release, June 2024](https://www.ftc.gov/news-events/news/press-releases/2024/06/ftc-finalizes-order-avast-banning-it-selling-or-licensing-web-browsing-data-advertising-requiring-it); [IAPP](https://iapp.org/news/b/ftc-orders-16-5m-fine-over-alleged-data-sales-false-privacy-claims); [Hunton](https://hunton.com/privacy-and-information-security-law/ftc-announces-16-5-million-settlement-against-uk-service-provider-and-ban-from-selling-browsing-data-for-advertising-purposes)
+- FTC Chairman Ferguson (June 2026) predicted a sharp rise in privacy enforcement in the second half of 2026. Children's privacy and COPPA are central priorities (age-verification workshop Jan 2026). Enforcement against AI capability overclaims ("AI washing") continues. Commissioners describe case-by-case, risk-based enforcement. — [MLex, Jun 18 2026](https://www.mlex.com/mlex/artificial-intelligence/articles/2491539/ferguson-says-ftc-poised-for-jump-in-us-privacy-enforcement-in-late-2026); [WSGR](https://www.wsgr.com/en/insights/consumer-protection-update-insights-into-the-first-year-of-the-trump-vance-ftc.html); [Perkins Coie 2025 recap](https://perkinscoie.com/insights/blog/privacy-law-recap-2025-ftc-enforcement); [IAPP (Meador)](https://iapp.org/news/a/iapp-global-summit-2026-ftc-commissioner-meador-stresses-agency-preference-for-case-by-case-enforcement)
+- The FTC's location-data orders (Q7) treat collecting or selling sensitive location data without informed consent as **unfair**, not only deceptive. — [Hunton](https://www.hunton.com/privacy-and-cybersecurity-law-blog/ftc-finalizes-orders-against-data-brokers-over-sensitive-location-data)
+- Florida's own Deceptive and Unfair Trade Practices Act (FDUTPA, Fla. Stat. 501.201 et seq.) mirrors Section 5 and allows private suits. _General knowledge; not fetched._
+
+### Inferences
+- **Replace absolute claims with specific, verifiable ones:**
+  - "No video is stored"
+  - "No facial recognition"
+  - "Plate numbers are converted to a one-way code and deleted after X hours" (only if true)
+  - "We never sell your location"
+  - "Location sharing is off by default and auto-expires"
+  Keep an internal claims-substantiation file mapping each claim to its technical control and the test that verifies it.
+- Match the claims to the "AI" marketing aimed at malls and investors. Avoid overstating accuracy (e.g., "99% accurate occupancy") without test data, because AI-washing is a current FTC focus.
+- Avoid "anonymous" for hashed plates. The FTC and state regulators treat hashed identifiers as still personal if they enable tracking over time.
+
+### Gaps
+- I did not retrieve 2025-2026 FTC cases specifically about privacy claims by location or camera-analytics companies, or the FTC's 2024 "hashing doesn't make data anonymous" tech blog. Both are worth adding.
+
+## Q9. Contracts with property owners: data ownership, processing terms, liability, insurance (brief)
+
+### Takeaway
+I found no public Simon Property Group vendor insurance or data terms. General commercial practice for a vendor installing equipment and processing data on a mall's property calls for:
+- a certificate of insurance plus additional-insured endorsements before work starts;
+- commercial general liability, usually $1M per occurrence / $2M aggregate, often with umbrella coverage;
+- workers' comp and employer's liability, and auto if vehicles are used;
+- cyber/privacy liability and tech E&O for a data and analytics vendor;
+- a data processing addendum assigning data ownership and controller/processor roles.
+Counsel should draft or review the pilot agreement.
+
+### Cited Findings
+- A shopping-center service-provider COI requirement (Fort Worth West 7th district) requires a certificate before services are performed, **additional insured** status on general liability, employer's liability and umbrella/excess (with endorsement copies), and **30 days' notice of cancellation**. The limits could not be extracted from the PDF. — [West 7th Service Provider COI requirements (search summary)](https://res-2.cloudinary.com/simpleview/image/upload/v1/clients/fortworth/Service_Providers_Certificate_of_Insurance_Requirements_West_7th_NEW_d4ba6512-3525-45ca-85a7-141a17046f9b.pdf)
+- A certificate of insurance does not itself make a party an additional insured; the endorsement on the policy does. Practitioners advise verifying endorsements, and vendors typically must flow requirements down to subcontractors. — [Reed Smith](https://www.reedsmith.com/articles/navigating-additional-insured-requirements-in-commercial-contracts-a-practical-guide-for-businesses/); [Syracuse Univ. vendor insurance](https://riskmanagement.syr.edu/insurance/contract-and-vendor-insurance-requirements/)
+- California ALPR litigation is naming businesses that use **third-party camera platforms**. Counsel recommend confirming whether vendors receive ALPR data and putting contractual safeguards in place. — [McGuireWoods](https://blogs.mcguirewoods.com/2026/07/17/californias-automated-license-plate-recognition-law-draws-increased-litigation-exposure/)
+
+### Inferences
+- **Typical data and processing terms to propose:**
+  1. The property owner owns raw site data. The startup is the **processor/service provider**: it processes only for the owner's documented purposes and does not sell, share or combine data across customers except as aggregated, de-identified benchmarks.
+  2. Set retention limits (e.g., raw plate tokens ≤72 hours to 30 days, no stored video), security commitments, breach notice (Fla. Stat. 501.171 requires notice to individuals within 30 days; general knowledge, verify), and deletion on termination.
+  3. Handle **law-enforcement requests**: notify the owner, require legal process, and make no voluntary bulk sharing (Q3).
+  4. Allocate posted-policy and signage duties (CA ALPR policy, Tennessee signs, FL 715.075 signs if doing enforcement).
+  5. Have the startup take responsibility for its own consumer-app data as an independent controller, with a separate privacy policy.
+- **Liability:** expect landlords to ask for broad indemnity (bodily injury and property damage from installation, IP, data breach) and uncapped liability for data breaches. A startup should seek mutual caps (e.g., fees paid in the last 12 months, with a higher super-cap for data breaches) and limit physical work, ideally running software on existing cameras with installation by the mall's own security integrator.
+- **Insurance for a pre-revenue pilot:** general liability ($1M/$2M), cyber/privacy liability, and tech E&O, often bundled; small-company limits of about $1M to $2M are common. Add workers' comp if there are employees on site, and hired/non-owned auto. Large landlords commonly require A- or better AM Best-rated carriers and primary/non-contributory wording. _These figures are industry norms from general knowledge, not from a Simon document. Get the actual requirements from the property's operations or risk team._
+
+### Gaps
+- I found no public Simon Property Group vendor, technology-pilot or data-processing requirements. The startup should ask the Orlando International Premium Outlets property management for its vendor insurance exhibit and standard technology/license agreement.
+- Typical limits and terms above are not sourced to a published mall document. An insurance broker and attorney should confirm them.
